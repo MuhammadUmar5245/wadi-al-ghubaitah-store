@@ -1,0 +1,71 @@
+import { Suspense } from "react";
+import { getLocale, getTranslations } from "next-intl/server";
+import { Bell, Heart, ShoppingBag, User } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import { Logo } from "./logo";
+import { HeaderSearch } from "./header-search";
+import { IconLink } from "./icon-link";
+import { MobileNav, type NavItem } from "./mobile-nav";
+
+export async function SiteHeader() {
+  const t = await getTranslations("header");
+  const locale = await getLocale();
+
+  const nav: NavItem[] = [
+    { href: "/", label: t("home") },
+    { href: "/shop", label: t("shop") },
+    { href: "/services", label: t("services") },
+    { href: "/about", label: t("about") },
+    { href: "/contact", label: t("contact") },
+    { href: "/faq", label: t("faq") },
+  ];
+  const categories: NavItem[] = [];
+
+  return (
+    <header className="sticky top-0 z-40 border-b bg-card/90 backdrop-blur supports-[backdrop-filter]:bg-card/75">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-2 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground">
+        {t("skipToContent")}
+      </a>
+      <div className="container flex h-16 items-center gap-2 sm:gap-4">
+        <MobileNav items={nav} categories={categories} />
+        <Link href="/" aria-label={t("home")} className="shrink-0 rounded-lg">
+          <Logo locale={locale} className="hidden sm:block" />
+          <Logo locale={locale} compact className="sm:hidden" />
+        </Link>
+        <Suspense fallback={<div className="h-11 flex-1" />}>
+          <HeaderSearch className="mx-auto hidden max-w-xl flex-1 md:block" />
+        </Suspense>
+        <div className="ms-auto flex items-center gap-0.5 md:ms-0">
+          <IconLink href="/account/wishlist" label={t("wishlist")}>
+            <Heart className="h-5 w-5" aria-hidden />
+          </IconLink>
+          <IconLink href="/account/notifications" label={t("notifications")}>
+            <Bell className="h-5 w-5" aria-hidden />
+          </IconLink>
+          <IconLink href="/account" label={t("account")}>
+            <User className="h-5 w-5" aria-hidden />
+          </IconLink>
+          <IconLink href="/cart" label={t("cart")}>
+            <ShoppingBag className="h-5 w-5" aria-hidden />
+          </IconLink>
+        </div>
+      </div>
+      <div className="container pb-3 md:hidden">
+        <Suspense fallback={<div className="h-11" />}>
+          <HeaderSearch id="site-search-mobile" />
+        </Suspense>
+      </div>
+      <nav aria-label={t("mainNav")} className="hidden border-t lg:block">
+        <ul className="container flex h-11 items-center gap-1 text-sm font-medium">
+          {nav.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href} className="rounded-lg px-3 py-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+  );
+}

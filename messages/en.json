@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "brand": "Wadi Al Ghubaitah",
+    "title": "Wadi Al Ghubaitah — Quality products, delivered across Oman",
+    "description": "Shop quality home, electrical, tools and building supplies from Wadi Al Ghubaitah Trade & Cont. Secure payment and delivery across all eleven governorates of Oman."
+  },
+  "common": {
+    "switchLanguage": "Switch language",
+    "toggleTheme": "Toggle dark mode",
+    "close": "Close"
+  },
+  "topbar": {
+    "delivery": "Free standard delivery across Oman on orders over OMR 20.000"
+  },
+  "header": {
+    "home": "Home",
+    "shop": "Shop",
+    "services": "Services",
+    "about": "About Us",
+    "contact": "Contact Us",
+    "faq": "FAQ",
+    "categories": "Categories",
+    "search": "Search",
+    "searchLabel": "Search products",
+    "searchPlaceholder": "Search for products, brands and more…",
+    "wishlist": "Wishlist",
+    "notifications": "Notifications",
+    "account": "My account",
+    "cart": "Shopping cart",
+    "menu": "Open menu",
+    "mainNav": "Main navigation",
+    "skipToContent": "Skip to main content"
+  },
+  "footer": {
+    "about": "Wadi Al Ghubaitah Trade & Cont. is an Omani trading and contracting company supplying quality products and dependable services to homes and businesses.",
+    "quickLinks": "Quick links",
+    "customerService": "Customer service",
+    "contactUs": "Contact us",
+    "trackOrder": "Track your order",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "address": "Muscat, Sultanate of Oman",
+    "hours": "Sunday–Thursday, 8:00–17:00",
+    "copyright": "© {year} Wadi Al Ghubaitah Trade & Cont. All rights reserved.",
+    "paymentMethods": "Payment methods",
+    "payCard": "Debit/Credit card",
+    "payCod": "Cash on delivery",
+    "payDemo": "Demo payments"
+  },
+  "home": {
+    "heroTitle": "Quality products, delivered across Oman",
+    "heroSubtitle": "Everything for your home, workshop and business — from a trading partner you can rely on.",
+    "shopNow": "Shop now"
+  }
+}
