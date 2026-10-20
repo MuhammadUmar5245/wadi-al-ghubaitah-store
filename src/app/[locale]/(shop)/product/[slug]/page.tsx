@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BadgeCheck, RotateCcw, ShieldCheck, Truck } from "lucide-react";
@@ -11,7 +12,7 @@ import { Price, discountPercent } from "@/components/product/price";
 import { RatingStars } from "@/components/product/rating-stars";
 import { StockBadge } from "@/components/product/stock-badge";
 import { ReviewList, ReviewSummary } from "@/components/product/reviews";
-import { ProductCard, ProductGrid } from "@/components/product/product-card";
+import { ProductCard, ProductGrid, ProductGridSkeleton } from "@/components/product/product-card";
 import { ProductCardActions } from "@/components/product/product-card-actions";
 import { WishlistButton } from "@/components/account/wishlist-button";
 import { ReviewForm } from "@/components/product/review-form";
@@ -25,7 +26,8 @@ type Props = { params: { locale: string; slug: string } };
 
 export async function generateMetadata({ params: { locale, slug } }: Props): Promise<Metadata> {
   const p = await getProductBySlug(slug);
-  if (!p) return {};
+  // Resolved before streaming starts, so unknown products get a real 404 status.
+  if (!p) notFound();
   const name = loc(locale, p.nameEn, p.nameAr);
   return {
     title: name,
@@ -41,10 +43,9 @@ export default async function ProductPage({ params: { locale, slug } }: Props) {
 
   const t = await getTranslations("product");
   const tc = await getTranslations("catalog");
-  const [summary, reviews, related] = await Promise.all([
+  const [summary, reviews] = await Promise.all([
     getReviewSummary(product.id),
     getProductReviews(product.id),
-    getRelated(product.id, product.categoryId, locale),
   ]);
 
   const user = await getCurrentUser();
@@ -187,16 +188,25 @@ export default async function ProductPage({ params: { locale, slug } }: Props) {
         </div>
       </section>
 
-      {related.length > 0 && (
-        <section className="mt-14" aria-labelledby="related-heading">
-          <SectionHeading title={t("related")} href={`/category/${product.category.slug}`} linkLabel={t("viewCategory")} />
-          <ProductGrid>
-            {related.map((p) => (
-              <ProductCard key={p.id} product={p} actions={<ProductCardActions product={p} />} />
-            ))}
-          </ProductGrid>
-        </section>
-      )}
+      <Suspense fallback={<ProductGridSkeleton count={4} />}>
+        <RelatedProducts productId={product.id} categoryId={product.categoryId} categorySlug={product.category.slug} locale={locale} />
+      </Suspense>
     </div>
+  );
+}
+
+/** Streamed separately so the main product content renders first. */
+async function RelatedProducts({ productId, categoryId, categorySlug, locale }: { productId: string; categoryId: string; categorySlug: string; locale: string }) {
+  const [t, related] = await Promise.all([getTranslations("product"), getRelated(productId, categoryId, locale)]);
+  if (related.length === 0) return null;
+  return (
+    <section className="mt-14" aria-labelledby="related-heading">
+      <SectionHeading title={t("related")} href={`/category/${categorySlug}`} linkLabel={t("viewCategory")} />
+      <ProductGrid>
+        {related.map((p) => (
+          <ProductCard key={p.id} product={p} actions={<ProductCardActions product={p} />} />
+        ))}
+      </ProductGrid>
+    </section>
   );
 }

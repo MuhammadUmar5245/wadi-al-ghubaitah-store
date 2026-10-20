@@ -70,6 +70,7 @@ function writeImages() {
 }
 
 import { statusNotification } from "../src/lib/notification-text";
+import { NOTE } from "../src/lib/system-notes";
 
 async function main() {
   console.log("Seeding Wadi Al Ghubaitah demo data…");
@@ -321,7 +322,7 @@ async function main() {
             status: st.status,
             createdAt: st.at,
             changedById: k === 0 ? null : staff.id,
-            note: st.status === "CANCELLED" ? "Cancelled at customer's request" : null,
+            note: st.status === "CANCELLED" ? NOTE.CANCELLED_BY_CUSTOMER : null,
           })),
         },
         payments: {
@@ -364,8 +365,8 @@ async function main() {
     const restock = p.stock >= 20 && rand() < 0.5 ? 20 : 0;
     const initial = p.stock + net - restock;
     const events: Ledger[] = [
-      { at: p.createdAt, change: initial, reason: "INITIAL", note: "Opening stock" },
-      ...(restock ? [{ at: daysAgo(int(20, 40)), change: restock, reason: "RESTOCK", note: "Supplier delivery" }] : []),
+      { at: p.createdAt, change: initial, reason: "INITIAL", note: NOTE.OPENING_STOCK },
+      ...(restock ? [{ at: daysAgo(int(20, 40)), change: restock, reason: "RESTOCK", note: NOTE.SUPPLIER_DELIVERY }] : []),
       ...ledger[p.id],
     ].sort((a, b) => a.at.getTime() - b.at.getTime());
     let balance = 0;

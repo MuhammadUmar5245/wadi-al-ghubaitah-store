@@ -13,6 +13,7 @@ import { db } from "@/lib/db";
 import { formatOMR } from "@/lib/money";
 import { loc } from "@/lib/i18n-utils";
 import { governorateName, wilayatName } from "@/lib/constants";
+import { noteText } from "@/lib/system-notes";
 
 type Props = { params: { locale: string; orderNumber: string } };
 
@@ -35,6 +36,8 @@ export default async function AdminOrderDetail({ params: { locale, orderNumber }
   const t = await getTranslations("admin.orders");
   const ts = await getTranslations("orderStatus");
   const tp = await getTranslations("paymentStatus");
+  const tc = await getTranslations("common");
+  const tn = await getTranslations("systemNotes");
   const format = await getFormatter();
   const awaitingCard = order.paymentMethod === "CARD" && order.paymentStatus !== "PAID" && order.status === "PLACED";
 
@@ -71,7 +74,7 @@ export default async function AdminOrderDetail({ params: { locale, orderNumber }
               <TableHeader>
                 <TableRow>
                   <TableHead>{t("product")}</TableHead>
-                  <TableHead>SKU</TableHead>
+                  <TableHead>{tc("sku")}</TableHead>
                   <TableHead className="text-end">{t("unitPrice")}</TableHead>
                   <TableHead className="text-end">{t("qty")}</TableHead>
                   <TableHead className="text-end">{t("lineTotal")}</TableHead>
@@ -102,7 +105,7 @@ export default async function AdminOrderDetail({ params: { locale, orderNumber }
                   <span className="font-semibold">{ts(h.status as "PLACED")}</span>
                   <time className="text-xs text-muted-foreground">{format.dateTime(h.createdAt, { dateStyle: "medium", timeStyle: "short" })}</time>
                   <span className="text-xs text-muted-foreground">{h.changedBy ? `${t("by")} ${h.changedBy.name}` : t("bySystem")}</span>
-                  {h.note && <p className="w-full text-xs">{h.note}</p>}
+                  {h.note && <p className="w-full text-xs">{noteText(h.note, tn)}</p>}
                 </li>
               ))}
             </ol>

@@ -84,7 +84,7 @@
 }
 
 @media print {
-  .no-print, nav[aria-label="breadcrumb"] { display: none !important; }
+  .no-print, .breadcrumbs { display: none !important; }
   body { background: white !important; color: black !important; }
   .print-only { display: block !important; }
 }

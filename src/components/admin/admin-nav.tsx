@@ -99,10 +99,11 @@ function NavList({ role, newMessages, onNavigate }: { role: string; newMessages:
 
 export function AdminSidebar(props: { role: string; newMessages: number }) {
   const locale = useLocale();
+  const t = useTranslations("admin.nav");
   return (
     <aside className="no-print fixed inset-y-0 start-0 z-30 hidden w-64 flex-col border-e bg-card lg:flex">
       <div className="flex h-16 items-center border-b px-5">
-        <Link href="/admin" aria-label="Admin">
+        <Link href="/admin" aria-label={t("dashboard")}>
           <Logo locale={locale} className="h-9" />
         </Link>
       </div>

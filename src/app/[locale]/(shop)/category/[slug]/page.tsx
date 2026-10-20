@@ -3,7 +3,9 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Breadcrumbs } from "@/components/common/misc";
+import { Suspense } from "react";
 import { CatalogListing } from "@/components/catalog/listing";
+import { ProductGridSkeleton } from "@/components/product/product-card";
 import { getCategoryBySlug, parseListingParams } from "@/server/catalog";
 import { loc } from "@/lib/i18n-utils";
 
@@ -11,7 +13,7 @@ type Props = { params: { locale: string; slug: string }; searchParams: Record<st
 
 export async function generateMetadata({ params: { locale, slug } }: Props): Promise<Metadata> {
   const c = await getCategoryBySlug(slug);
-  if (!c) return {};
+  if (!c) notFound();
   return { title: loc(locale, c.nameEn, c.nameAr), description: loc(locale, c.descriptionEn, c.descriptionAr) };
 }
 
@@ -33,7 +35,9 @@ export default async function CategoryPage({ params: { locale, slug }, searchPar
           <p className="mt-3 max-w-xl text-white/90">{loc(locale, category.descriptionEn, category.descriptionAr)}</p>
         </div>
       </header>
-      <CatalogListing params={parseListingParams(searchParams)} rawParams={searchParams} pathname={`/category/${slug}`} lockedCategory={slug} />
+      <Suspense key={JSON.stringify(searchParams)} fallback={<ProductGridSkeleton count={8} />}>
+        <CatalogListing params={parseListingParams(searchParams)} rawParams={searchParams} pathname={`/category/${slug}`} lockedCategory={slug} />
+      </Suspense>
     </div>
   );
 }

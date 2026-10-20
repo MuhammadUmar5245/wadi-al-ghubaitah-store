@@ -7,6 +7,7 @@ import { getCurrentUser } from "@/lib/auth-guard";
 import { CUSTOMER_CANCELLABLE, type OrderStatus } from "@/lib/constants";
 import { addressSchema, fieldErrors, nameSchema, phoneSchema, type ActionState } from "@/lib/validation";
 import { cancelOrderTx, refreshProductRating, reviewEligibility } from "./order-ops";
+import { NOTE } from "@/lib/system-notes";
 
 const idSchema = z.string().min(1).max(40);
 
@@ -18,7 +19,7 @@ export async function cancelOrderAction(orderNumber: string): Promise<ActionStat
   if (!order) return { message: "orders.errors.notFound" };
   if (!CUSTOMER_CANCELLABLE.includes(order.status as OrderStatus)) return { message: "orders.errors.notCancellable" };
 
-  await db.$transaction((tx) => cancelOrderTx(tx, order.id, user.id, "Cancelled by customer"));
+  await db.$transaction((tx) => cancelOrderTx(tx, order.id, user.id, NOTE.CANCELLED_BY_CUSTOMER));
   revalidatePath("/[locale]/account", "layout");
   return { ok: true, message: "orders.cancelled" };
 }

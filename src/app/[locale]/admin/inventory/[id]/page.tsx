@@ -10,6 +10,7 @@ import { StockDialog } from "@/components/admin/stock-dialog";
 import { StockBadge } from "@/components/product/stock-badge";
 import { db } from "@/lib/db";
 import { loc } from "@/lib/i18n-utils";
+import { noteText } from "@/lib/system-notes";
 
 type Props = { params: { locale: string; id: string } };
 
@@ -29,6 +30,7 @@ export default async function StockHistory({ params: { locale, id } }: Props) {
   if (!product) notFound();
   const t = await getTranslations("admin.inventory");
   const tr = await getTranslations("stockReason");
+  const tn = await getTranslations("systemNotes");
   const format = await getFormatter();
   const name = loc(locale, product.nameEn, product.nameAr);
 
@@ -74,7 +76,7 @@ export default async function StockHistory({ params: { locale, id } }: Props) {
                       {m.order.orderNumber}
                     </Link>
                   ) : (
-                    m.note ?? "—"
+                    noteText(m.note, tn) ?? "—"
                   )}
                 </TableCell>
                 <TableCell className="text-sm text-muted-foreground">{m.user?.name ?? t("system")}</TableCell>

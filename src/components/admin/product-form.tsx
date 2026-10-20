@@ -52,6 +52,7 @@ const slugify = (s: string) =>
 export function ProductForm({ values, categories }: { values: ProductFormValues; categories: { id: string; name: string }[] }) {
   const t = useTranslations("admin.products");
   const tAll = useTranslations();
+  const tc = useTranslations("common");
   const err = useErrorText();
   const router = useRouter();
   const [state, action] = useFormState(saveProductAction, {});
@@ -108,7 +109,7 @@ export function ProductForm({ values, categories }: { values: ProductFormValues;
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             <Field label={t("slug")} name="slug" value={slug} onChange={(e) => setSlug(e.target.value)} dir="ltr" required hint={t("slugHint")} error={err(state.errors?.slug)} />
-            <Field label="SKU" name="sku" defaultValue={values.sku} dir="ltr" required error={err(state.errors?.sku)} />
+            <Field label={tc("sku")} name="sku" defaultValue={values.sku} dir="ltr" required error={err(state.errors?.sku)} />
             <Field label={t("brand")} name="brand" defaultValue={values.brand} required error={err(state.errors?.brand)} />
           </div>
         </fieldset>

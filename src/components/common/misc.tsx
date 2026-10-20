@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 export function Breadcrumbs({ items }: { items: { href?: string; label: string }[] }) {
   const t = useTranslations("common");
   return (
-    <nav aria-label="breadcrumb" className="text-sm text-muted-foreground">
+    <nav aria-label={t("breadcrumb")} className="breadcrumbs text-sm text-muted-foreground">
       <ol className="flex flex-wrap items-center gap-1">
         <li>
           <Link href="/" className="hover:text-foreground">

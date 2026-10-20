@@ -8,6 +8,7 @@ import { getCurrentUser } from "@/lib/auth-guard";
 import { addressSchema, cardSchema, checkoutSchema, fieldErrors, type ActionState } from "@/lib/validation";
 import { paymentNotification, statusNotification } from "@/lib/notification-text";
 import { buildQuote, nextOrderNumber, paymentReference, simulateCharge, type Quote } from "./checkout";
+import { NOTE } from "@/lib/system-notes";
 
 class CheckoutError extends Error {
   constructor(public key: string, public data?: Record<string, string>) {
@@ -197,7 +198,7 @@ export async function payAction(_prev: ActionState, formData: FormData): Promise
     });
     if (result.approved) {
       await tx.order.update({ where: { id: order.id }, data: { paymentStatus: "PAID", status: "CONFIRMED" } });
-      await tx.orderStatusHistory.create({ data: { orderId: order.id, status: "CONFIRMED", note: "Payment received", changedById: user.id } });
+      await tx.orderStatusHistory.create({ data: { orderId: order.id, status: "CONFIRMED", note: NOTE.PAYMENT_RECEIVED, changedById: user.id } });
       await tx.notification.createMany({
         data: [
           { userId: user.id, type: "PAYMENT", ...paymentNotification("SUCCEEDED", order.orderNumber), link: `/account/orders/${order.orderNumber}` },

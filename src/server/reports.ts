@@ -167,7 +167,7 @@ export async function buildReport(key: ReportKey, locale: string, fromParam?: st
       ],
       columns: [
         { key: "product", label: t("cols.product"), type: "text" },
-        { key: "sku", label: "SKU", type: "code" },
+        { key: "sku", label: t("cols.sku"), type: "code" },
         { key: "category", label: t("cols.category"), type: "text" },
         { key: "stock", label: t("cols.onHand"), type: "int", align: "end" },
         { key: "threshold", label: t("cols.threshold"), type: "int", align: "end" },

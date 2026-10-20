@@ -14,7 +14,9 @@
     "pagination": "Pagination",
     "previous": "Previous",
     "next": "Next",
-    "pageN": "Page {n}"
+    "pageN": "Page {n}",
+    "sku": "SKU",
+    "breadcrumb": "Breadcrumb"
   },
   "topbar": {
     "delivery": "Free standard delivery across Oman on orders over OMR 20.000"
@@ -230,7 +232,10 @@
     "codeTaken": "A coupon with this code already exists.",
     "percentInvalid": "Enter a percentage between 1 and 99.",
     "dateInvalid": "Enter a valid date.",
-    "dateOrder": "The end date must be after the start date."
+    "dateOrder": "The end date must be after the start date.",
+    "subjectMin": "Please add a short subject (at least 3 characters).",
+    "messageMin": "Please tell us a little more (at least 20 characters).",
+    "tooMany": "You've sent several messages recently. Please wait a few minutes before trying again."
   },
   "errors": {
     "forbiddenTitle": "Access denied",
@@ -1052,7 +1057,8 @@
       "deliveryMethod": "Delivery",
       "placed": "Placed",
       "deliveredAt": "Delivered",
-      "days": "Days"
+      "days": "Days",
+      "sku": "SKU"
     },
     "sales": {
       "title": "Sales report",
@@ -1134,5 +1140,323 @@
       "express": "Express",
       "standard": "Standard"
     }
+  },
+  "pages": {
+    "updated": "Last updated: {date}",
+    "about": {
+      "title": "About us",
+      "subtitle": "An Omani trading and contracting company supplying quality products and dependable services to homes and businesses.",
+      "storyTitle": "Our story",
+      "story": [
+        "Wadi Al Ghubaitah Trade & Cont. began as a local trading business serving families, shops and builders in our community. Over the years we have grown into a trusted supplier of home appliances, electrical goods, tools, building materials and household essentials — and a contractor that customers call on for fit-out and maintenance work.",
+        "Many of our customers told us the same thing: they wanted to see what was in stock, compare prices and order without a trip across town. This online store is our answer. It brings our range, our prices and our service together in one place, with delivery to every governorate in the Sultanate."
+      ],
+      "visionTitle": "Our vision",
+      "vision": "To be one of Oman's leading trading and contracting companies through innovation, service and digital transformation.",
+      "missionTitle": "Our mission",
+      "mission": "To give customers high-quality products and services they can rely on, through efficient operations and the thoughtful use of technology.",
+      "valuesTitle": "What we stand for",
+      "values": [
+        {
+          "title": "Reliability",
+          "body": "Genuine products, honest prices and promises we keep."
+        },
+        {
+          "title": "Customer care",
+          "body": "Friendly, knowledgeable help before and after you buy."
+        },
+        {
+          "title": "Efficiency",
+          "body": "Accurate stock, fast processing and clear order tracking."
+        },
+        {
+          "title": "Integrity",
+          "body": "We protect your data and treat every customer fairly."
+        }
+      ],
+      "stats": {
+        "governorates": "Governorates served",
+        "products": "Products in stock",
+        "support": "Days a week of customer support"
+      },
+      "cta": "Have a question or a project in mind?",
+      "ctaButton": "Get in touch"
+    },
+    "services": {
+      "title": "Our services",
+      "subtitle": "From a single light bulb to materials for a whole villa — we supply, deliver and support.",
+      "items": [
+        {
+          "title": "Product trading & supply",
+          "body": "A broad range of home appliances, electrical and lighting products, tools, building materials, plumbing fittings and household goods, sourced from reliable manufacturers and kept in stock in Muscat."
+        },
+        {
+          "title": "Contracting services",
+          "body": "Our experienced teams handle fit-out, electrical and plumbing installation, maintenance and small construction works for homes, offices and shops. Ask us for a site visit and a written quotation."
+        },
+        {
+          "title": "Delivery across Oman",
+          "body": "Standard delivery to all eleven governorates in 2–4 working days — free on orders over OMR 20.000 — and express next-working-day delivery in Muscat. Large items and building materials are delivered by truck."
+        },
+        {
+          "title": "Customer support",
+          "body": "Our team answers questions about products, orders and warranties in Arabic and English, Sunday to Thursday from 8:00 to 17:00."
+        },
+        {
+          "title": "Secure online payment",
+          "body": "Pay securely by debit or credit card, or choose cash on delivery. We never store your full card number."
+        },
+        {
+          "title": "Inventory & bulk orders",
+          "body": "Contractors, retailers and businesses benefit from volume pricing, scheduled deliveries and a dedicated contact for repeat orders."
+        }
+      ],
+      "processTitle": "How it works",
+      "process": [
+        {
+          "title": "Browse & order",
+          "body": "Find what you need online and check out in a few steps."
+        },
+        {
+          "title": "We prepare",
+          "body": "Our warehouse team confirms and packs your order the same day."
+        },
+        {
+          "title": "We deliver",
+          "body": "Track every step until your order reaches your door."
+        },
+        {
+          "title": "We support",
+          "body": "Warranty help, returns and advice whenever you need it."
+        }
+      ],
+      "quoteTitle": "Need a quotation for a project?",
+      "quoteBody": "Tell us what you're building or renovating and we'll prepare a quotation for materials and installation.",
+      "quoteButton": "Request a quotation"
+    },
+    "contact": {
+      "title": "Contact us",
+      "subtitle": "We'd love to hear from you. Send us a message and our team will reply within one working day.",
+      "visit": "Visit us",
+      "address": "Muscat, Sultanate of Oman",
+      "call": "Call us",
+      "email": "Email us",
+      "hours": "Opening hours",
+      "hoursValue": "Sunday–Thursday, 8:00–17:00",
+      "formTitle": "Send us a message",
+      "name": "Your name",
+      "emailLabel": "Email address",
+      "phone": "Mobile number (optional)",
+      "subject": "Subject",
+      "message": "Message",
+      "messagePlaceholder": "How can we help?",
+      "send": "Send message",
+      "sending": "Sending…",
+      "sent": "Thank you — your message has been sent. We'll reply to you by email within one working day.",
+      "privacy": "We use your details only to reply to your enquiry. See our <link>Privacy Policy</link>."
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "subtitle": "Quick answers about ordering, delivery, payment and returns.",
+      "stillTitle": "Can't find what you're looking for?",
+      "stillBody": "Our customer service team is happy to help.",
+      "stillButton": "Contact us",
+      "groups": [
+        {
+          "title": "Orders",
+          "items": [
+            {
+              "q": "How do I place an order?",
+              "a": "Add products to your cart, choose Checkout, enter your delivery address, pick a delivery method and pay by card or cash on delivery. You'll receive an order number in the format WG-XXXXX."
+            },
+            {
+              "q": "How can I track my order?",
+              "a": "Sign in and open My orders. Each order shows a timeline from Placed through Confirmed, Processing, Shipped and Out for delivery to Delivered, and you'll receive a notification at every step."
+            },
+            {
+              "q": "Can I cancel my order?",
+              "a": "Yes, while the order is still Placed or Confirmed. Open the order in My orders and choose Cancel order. Once it is being processed, please contact us."
+            }
+          ]
+        },
+        {
+          "title": "Delivery",
+          "items": [
+            {
+              "q": "Where do you deliver?",
+              "a": "We deliver to all eleven governorates of the Sultanate of Oman."
+            },
+            {
+              "q": "How much does delivery cost?",
+              "a": "Standard delivery is OMR 1.500 and free on orders over OMR 20.000 (after discounts). Express delivery is OMR 3.500."
+            },
+            {
+              "q": "How long will delivery take?",
+              "a": "Standard delivery takes 2–4 working days. Express orders arrive the next working day in Muscat and within 1–2 working days elsewhere."
+            }
+          ]
+        },
+        {
+          "title": "Payment",
+          "items": [
+            {
+              "q": "Which payment methods do you accept?",
+              "a": "Debit and credit cards, and cash on delivery. In this demonstration store, card payments are simulated and no real money is taken."
+            },
+            {
+              "q": "Are your prices inclusive of VAT?",
+              "a": "Product prices are shown before VAT. Oman's 5% VAT is added to your merchandise and delivery at checkout, and itemised on your invoice."
+            },
+            {
+              "q": "How do I use a coupon?",
+              "a": "Enter the code in the Coupon field at checkout and choose Apply. The discount and any minimum order are checked before you pay."
+            }
+          ]
+        },
+        {
+          "title": "Returns & warranty",
+          "items": [
+            {
+              "q": "What is your returns policy?",
+              "a": "Unused items in their original packaging can be returned within 14 days of delivery. Building materials cut or mixed to order cannot be returned."
+            },
+            {
+              "q": "Do products come with a warranty?",
+              "a": "Most appliances, tools and fittings carry the manufacturer's warranty, shown in the product specifications. Keep your invoice as proof of purchase."
+            }
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "subtitle": "How Wadi Al Ghubaitah Trade & Cont. collects, uses and protects your personal data.",
+      "sections": [
+        {
+          "heading": "Who we are",
+          "body": [
+            "Wadi Al Ghubaitah Trade & Cont. (“we”, “us”) operates this online store from Muscat, Sultanate of Oman. We handle personal data in line with Oman's Personal Data Protection Law (Royal Decree 6/2022)."
+          ]
+        },
+        {
+          "heading": "What we collect",
+          "body": [
+            "Account details: your name, email address, mobile number and password (stored only as a secure hash).",
+            "Order details: delivery addresses, the products you buy, and payment records. For card payments we keep only the last four digits of your card — never the full number or security code.",
+            "Messages you send us through the Contact page, and basic technical data such as your IP address to protect accounts against misuse."
+          ]
+        },
+        {
+          "heading": "How we use it",
+          "body": [
+            "To process and deliver your orders, send order and payment notifications, provide customer support, prevent fraud and meet our legal and tax obligations. We do not sell your personal data."
+          ]
+        },
+        {
+          "heading": "Who we share it with",
+          "body": [
+            "Only with service providers who help us run the store — such as delivery partners and payment processors — and only as far as needed to serve you, or where the law requires it."
+          ]
+        },
+        {
+          "heading": "How long we keep it",
+          "body": [
+            "Order and invoice records are kept for as long as Omani tax law requires. Other data is kept while your account is active and deleted or anonymised afterwards."
+          ]
+        },
+        {
+          "heading": "Your rights",
+          "body": [
+            "You can access and update your details from your account at any time, and ask us to correct or delete your data or to stop processing it, subject to our legal obligations. Contact info@wadialghubaitah.test."
+          ]
+        },
+        {
+          "heading": "Security",
+          "body": [
+            "We use encrypted connections, hashed passwords, role-based access for staff and login protection against repeated failed attempts."
+          ]
+        },
+        {
+          "heading": "Cookies",
+          "body": [
+            "We use only the cookies needed to keep you signed in and remember your language, theme and cart. We do not use advertising cookies."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms & Conditions",
+      "subtitle": "The terms that apply when you use this website and buy from Wadi Al Ghubaitah Trade & Cont.",
+      "sections": [
+        {
+          "heading": "About these terms",
+          "body": [
+            "By using this website or placing an order, you agree to these terms. Please read them carefully. We may update them from time to time; the version published when you order applies to that order."
+          ]
+        },
+        {
+          "heading": "Your account",
+          "body": [
+            "You must give accurate information and keep your password confidential. You are responsible for activity on your account. We may suspend accounts that are misused."
+          ]
+        },
+        {
+          "heading": "Prices and VAT",
+          "body": [
+            "Prices are in Omani rials (OMR) and shown before VAT. Value Added Tax at 5% is added at checkout. We try to keep prices accurate; if an obvious pricing error occurs, we will contact you before processing the order."
+          ]
+        },
+        {
+          "heading": "Orders and payment",
+          "body": [
+            "Your order is an offer to buy. It is accepted when we confirm it. Payment can be made by card or cash on delivery. This website is a demonstration: card payments are simulated and no real transactions take place."
+          ]
+        },
+        {
+          "heading": "Delivery",
+          "body": [
+            "We deliver to addresses in the Sultanate of Oman. Delivery times are estimates. Someone must be available to receive the order; for cash on delivery, payment is due on hand-over."
+          ]
+        },
+        {
+          "heading": "Cancellations and returns",
+          "body": [
+            "You may cancel online while an order is Placed or Confirmed. Unused items in original packaging may be returned within 14 days of delivery, except items made, cut or mixed to order. Refunds are made to the original payment method."
+          ]
+        },
+        {
+          "heading": "Warranty",
+          "body": [
+            "Products carry the manufacturer's warranty where stated. Your statutory rights under Oman's Consumer Protection Law are not affected."
+          ]
+        },
+        {
+          "heading": "Reviews",
+          "body": [
+            "Only customers who have received a product may review it. Reviews must be honest and lawful; we may hide reviews that break these rules."
+          ]
+        },
+        {
+          "heading": "Governing law",
+          "body": [
+            "These terms are governed by the laws of the Sultanate of Oman, and the courts of Muscat have jurisdiction."
+          ]
+        }
+      ]
+    },
+    "notFound": {
+      "title": "We couldn't find that page",
+      "body": "The page you're looking for may have moved, or the link may be incorrect.",
+      "home": "Back to home",
+      "shop": "Browse products",
+      "search": "Or search our store:"
+    }
+  },
+  "systemNotes": {
+    "opening_stock": "Opening stock",
+    "supplier_delivery": "Supplier delivery",
+    "payment_received": "Payment received",
+    "cancelled_by_customer": "Cancelled by the customer",
+    "cancelled_by_store": "Cancelled by the store"
   }
 }

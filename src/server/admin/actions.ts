@@ -11,6 +11,7 @@ import { toBaisa } from "@/lib/money";
 import { guarded } from "./guard";
 import { cancelOrderTx, refreshProductRating } from "../order-ops";
 import { paymentReference } from "../checkout";
+import { NOTE } from "@/lib/system-notes";
 
 const id = z.string().min(1).max(40);
 const revalidateAdmin = () => revalidatePath("/[locale]/admin", "layout");
@@ -47,7 +48,7 @@ export async function updateOrderStatusAction(_prev: ActionState, formData: Form
     if (order.status === "CANCELLED" || order.status === "DELIVERED") return { message: "admin.orders.finalStatus" };
 
     if (status === "CANCELLED") {
-      await db.$transaction((tx) => cancelOrderTx(tx, order.id, user.id, note || "Cancelled by store"));
+      await db.$transaction((tx) => cancelOrderTx(tx, order.id, user.id, note || NOTE.CANCELLED_BY_STORE));
     } else {
       const from = ORDER_FLOW.indexOf(order.status as OrderStatus);
       const to = ORDER_FLOW.indexOf(status);
@@ -156,7 +157,7 @@ export async function saveProductAction(_prev: ActionState, formData: FormData):
           ...data,
           stock,
           images: { create: images },
-          stockMovements: { create: { change: stock, balanceAfter: stock, reason: "INITIAL", note: "Opening stock", userId: user.id } },
+          stockMovements: { create: { change: stock, balanceAfter: stock, reason: "INITIAL", note: NOTE.OPENING_STOCK, userId: user.id } },
         },
       });
       productId = created.id;
