@@ -107,7 +107,7 @@
     "bestSubtitle": "What customers across Oman are buying most.",
     "servicesTitle": "More than a shop",
     "servicesSubtitle": "As a trading and contracting company, we support your whole project — not just your basket.",
-    "learnMore": "Learn more",
+    "learnMore": "Explore our services",
     "svcTrading": "Product trading & supply",
     "svcTradingBody": "A dependable supply of quality goods for homes, retailers and businesses.",
     "svcContracting": "Contracting services",
@@ -241,7 +241,11 @@
     "forbiddenTitle": "Access denied",
     "forbiddenBody": "You don't have permission to view this page. If you think this is a mistake, please contact an administrator.",
     "goHome": "Back to home",
-    "goAccount": "My account"
+    "goAccount": "My account",
+    "errorTitle": "Something went wrong",
+    "errorBody": "Sorry — we couldn't load this page. Please try again; if the problem continues, contact us.",
+    "errorRef": "Reference",
+    "tryAgain": "Try again"
   },
   "account": {
     "greeting": "Hello, {name}",

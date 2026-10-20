@@ -1,5 +1,6 @@
 import { Suspense } from "react";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { LogOut, Store } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { requireRole } from "@/lib/auth-guard";
@@ -17,8 +18,10 @@ export default async function AdminLayout({ children, params: { locale } }: { ch
   const user = await requireRole("STAFF", "/admin");
   const t = await getTranslations("admin");
   const newMessages = await db.contactMessage.count({ where: { status: "NEW" } });
+  const messages = await getMessages();
 
   return (
+    <NextIntlClientProvider messages={messages}>
     <div className="min-h-screen bg-muted/40">
       <a href="#admin-main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-2 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground">
         {t("skip")}
@@ -52,5 +55,6 @@ export default async function AdminLayout({ children, params: { locale } }: { ch
         </main>
       </div>
     </div>
+    </NextIntlClientProvider>
   );
 }

@@ -20,6 +20,19 @@ import { formatOMR } from "@/lib/money";
 
 /** Categorical slots, in fixed order (validated light + dark steps live in globals.css). */
 export const VIZ = ["var(--viz-1)", "var(--viz-2)", "var(--viz-3)", "var(--viz-4)", "var(--viz-5)", "var(--viz-6)", "var(--viz-7)"];
+
+/**
+ * Recharts tags individual marks with role="img" but no text alternative. Each
+ * chart wrapper already has role="img" + aria-label and the data is available
+ * as a table, so the inner roles are removed to keep one clear description.
+ */
+function stripInnerRoles(el: HTMLDivElement | null) {
+  if (!el) return;
+  const run = () => el.querySelectorAll('svg [role="img"]').forEach((n) => n.removeAttribute("role"));
+  run();
+  new MutationObserver(run).observe(el, { subtree: true, childList: true });
+}
+
 const AXIS = { fontSize: 11, fill: "hsl(var(--muted-foreground))" };
 const GRID = "hsl(var(--border))";
 
@@ -49,7 +62,7 @@ export function SalesTrendChart({ data, height = 280 }: { data: { day: string; r
   const t = useTranslations("admin.charts");
   const rtl = locale === "ar";
   return (
-    <div dir="ltr" style={{ height }} role="img" aria-label={t("salesAria")}>
+    <div ref={stripInnerRoles} dir="ltr" style={{ height }} role="img" aria-label={t("salesAria")}>
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
           <defs>
@@ -89,7 +102,7 @@ export function DonutChart({ data, height = 220, valueFormat }: { data: { key: s
   const t = useTranslations("admin.charts");
   return (
     <div className="flex flex-col items-center gap-5">
-      <div dir="ltr" className="relative w-full max-w-[220px]" style={{ height }} role="img" aria-label={t("donutAria")}>
+      <div ref={stripInnerRoles} dir="ltr" className="relative w-full max-w-[220px]" style={{ height }} role="img" aria-label={t("donutAria")}>
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie data={data} dataKey="value" nameKey="label" innerRadius="62%" outerRadius="95%" paddingAngle={1} stroke="hsl(var(--card))" strokeWidth={2} isAnimationActive={false}>
@@ -140,7 +153,7 @@ export function RankedBarChart({
   const fmt = (v: number) => (money ? formatOMR(v, locale) : String(v));
   const h = height ?? Math.max(160, data.length * 44);
   return (
-    <div dir="ltr" style={{ height: h }} role="img" aria-label={t("barAria")}>
+    <div ref={stripInnerRoles} dir="ltr" style={{ height: h }} role="img" aria-label={t("barAria")}>
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} layout="vertical" margin={{ top: 0, right: 16, left: 0, bottom: 0 }} barCategoryGap={10}>
           <CartesianGrid stroke={GRID} strokeDasharray="3 3" horizontal={false} />
@@ -198,7 +211,7 @@ export function ColumnChart({
           ))}
         </ul>
       )}
-      <div dir="ltr" style={{ height }} role="img" aria-label={t("columnAria")}>
+      <div ref={stripInnerRoles} dir="ltr" style={{ height }} role="img" aria-label={t("columnAria")}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
             <CartesianGrid stroke={GRID} strokeDasharray="3 3" vertical={false} />

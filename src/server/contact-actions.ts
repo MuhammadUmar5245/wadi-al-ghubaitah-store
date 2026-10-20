@@ -27,7 +27,8 @@ export async function sendContactAction(_prev: ActionState, formData: FormData):
     if (parsed.error.issues.some((i) => i.path[0] === "website")) return { ok: true, message: "pages.contact.sent" };
     return { errors: fieldErrors(parsed.error) };
   }
-  const { website: _hp, ...data } = parsed.data;
+  const { name, email, phone, subject, message } = parsed.data;
+  const data = { name, email, phone, subject, message };
 
   // Basic flood protection: at most 3 messages per email every 10 minutes.
   const recent = await db.contactMessage.count({ where: { email: data.email, createdAt: { gte: new Date(Date.now() - 10 * 60 * 1000) } } });

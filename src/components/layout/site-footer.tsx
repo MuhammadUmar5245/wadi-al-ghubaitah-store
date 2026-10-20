@@ -34,7 +34,7 @@ export async function SiteFooter() {
           <ul className="space-y-2 text-sm">
             {quick.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="text-muted-foreground hover:text-primary">
+                <Link href={l.href} prefetch={l.href.startsWith("/account") ? false : undefined} className="text-muted-foreground hover:text-primary">
                   {l.label}
                 </Link>
               </li>
@@ -46,7 +46,7 @@ export async function SiteFooter() {
           <ul className="space-y-2 text-sm">
             {service.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="text-muted-foreground hover:text-primary">
+                <Link href={l.href} prefetch={l.href.startsWith("/account") ? false : undefined} className="text-muted-foreground hover:text-primary">
                   {l.label}
                 </Link>
               </li>

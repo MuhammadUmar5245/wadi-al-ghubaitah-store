@@ -46,7 +46,7 @@ export default async function AdminInventory({ params: { locale }, searchParams:
   return (
     <>
       <AdminPageHeader title={ta("nav.inventory")} subtitle={t("subtitle")} />
-      <div className="mb-6 grid grid-cols-2 gap-4 xl:grid-cols-4">
+      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard label={t("units")} value={units.toLocaleString("en")} icon={Boxes} />
         <KpiCard label={t("value")} value={formatOMR(value, locale)} icon={Wallet} hint={t("valueHint")} />
         <KpiCard label={t("lowCount")} value={String(low)} icon={AlertTriangle} tone="warning" />

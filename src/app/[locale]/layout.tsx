@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { BASE_CLIENT_NAMESPACES, pickMessages } from "@/components/scoped-messages";
 import { routing, isRtl, type Locale } from "@/i18n/routing";
 import { fontVariables } from "@/lib/fonts";
 import { Providers } from "@/components/providers";
+
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -37,7 +39,9 @@ export default async function LocaleLayout({
 }) {
   if (!routing.locales.includes(locale as Locale)) notFound();
   setRequestLocale(locale);
-  const messages = await getMessages();
+  // Only the namespaces every storefront page needs; routes that need more
+  // (account, checkout, auth, admin) wrap their subtree in <ScopedMessages>.
+  const messages = await pickMessages(BASE_CLIENT_NAMESPACES);
   const dir = isRtl(locale) ? "rtl" : "ltr";
 
   return (

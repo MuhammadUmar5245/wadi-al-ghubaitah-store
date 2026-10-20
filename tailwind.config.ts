@@ -10,6 +10,7 @@ const config: Config = {
     container: { center: true, padding: "1rem", screens: { "2xl": "1280px" } },
     extend: {
       colors: {
+        sand: "#F3D9A4", // accent text on dark teal surfaces (AA contrast)
         border: token("border"),
         input: token("input"),
         ring: token("ring"),

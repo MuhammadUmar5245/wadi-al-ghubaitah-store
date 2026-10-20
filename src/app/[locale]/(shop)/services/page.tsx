@@ -59,7 +59,7 @@ export default async function ServicesPage({ params: { locale } }: { params: { l
         <div className="flex flex-col gap-6 rounded-3xl bg-primary p-8 text-primary-foreground sm:p-12 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="text-2xl font-bold">{t("quoteTitle")}</h2>
-            <p className="mt-2 max-w-xl text-primary-foreground/85">{t("quoteBody")}</p>
+            <p className="mt-2 max-w-xl text-primary-foreground/95">{t("quoteBody")}</p>
           </div>
           <Button asChild variant="accent" size="lg">
             <Link href="/contact">{t("quoteButton")}</Link>

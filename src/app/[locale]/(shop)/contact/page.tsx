@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { PageHero } from "@/components/content/page-hero";
 import { ContactForm } from "@/components/content/contact-form";
+import { ScopedMessages } from "@/components/scoped-messages";
 import { getCurrentUser } from "@/lib/auth-guard";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -49,7 +50,9 @@ export default async function ContactPage({ params: { locale } }: { params: { lo
           <h2 id="contact-form-title" className="mb-6 text-xl font-bold">
             {t("formTitle")}
           </h2>
-          <ContactForm defaults={user ? { name: user.name, email: user.email, phone: user.phone } : undefined} />
+          <ScopedMessages namespaces={["pages.contact"]}>
+            <ContactForm defaults={user ? { name: user.name, email: user.email, phone: user.phone } : undefined} />
+          </ScopedMessages>
         </section>
       </div>
     </>

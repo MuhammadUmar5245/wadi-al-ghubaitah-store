@@ -16,6 +16,7 @@ import { ProductCard, ProductGrid, ProductGridSkeleton } from "@/components/prod
 import { ProductCardActions } from "@/components/product/product-card-actions";
 import { WishlistButton } from "@/components/account/wishlist-button";
 import { ReviewForm } from "@/components/product/review-form";
+import { ScopedMessages } from "@/components/scoped-messages";
 import { getCurrentUser } from "@/lib/auth-guard";
 import { reviewEligibility } from "@/server/order-ops";
 import { getProductBySlug, getProductReviews, getRelated, getReviewSummary } from "@/server/catalog";
@@ -177,7 +178,9 @@ export default async function ProductPage({ params: { locale, slug } }: Props) {
           <div className="space-y-4">
             <ReviewSummary summary={summary} />
             {eligibility?.eligible ? (
-              <ReviewForm productId={product.id} />
+              <ScopedMessages namespaces={["reviews", "auth.errors"]}>
+                <ReviewForm productId={product.id} />
+              </ScopedMessages>
             ) : (
               <p className="rounded-xl bg-muted/60 p-3 text-xs text-muted-foreground">
                 {eligibility?.reason === "already" ? t("alreadyReviewed") : user ? t("reviewPolicy") : t("reviewLogin")}

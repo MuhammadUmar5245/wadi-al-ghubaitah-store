@@ -16,7 +16,7 @@ export function AdminPageHeader({ title, subtitle, actions }: { title: string; s
 
 export function Panel({ title, actions, children, className }: { title?: string; actions?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
-    <section className={cn("rounded-2xl border bg-card shadow-sm", className)}>
+    <section className={cn("min-w-0 rounded-2xl border bg-card shadow-sm", className)}>
       {(title || actions) && (
         <div className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-3.5">
           {title && <h2 className="font-semibold">{title}</h2>}
@@ -42,14 +42,14 @@ export function KpiCard({
   tone?: "default" | "warning";
 }) {
   return (
-    <div className="rounded-2xl border bg-card p-5 shadow-sm">
+    <div className="min-w-0 rounded-2xl border bg-card p-5 shadow-sm">
       <div className="flex items-center justify-between gap-2">
         <p className="text-sm font-medium text-muted-foreground">{label}</p>
         <span className={cn("flex h-9 w-9 items-center justify-center rounded-xl", tone === "warning" ? "bg-warning/15 text-warning" : "bg-secondary text-primary")}>
           <Icon className="h-4 w-4" aria-hidden />
         </span>
       </div>
-      <p className="tabular mt-3 whitespace-nowrap text-2xl font-bold">{value}</p>
+      <p className="tabular mt-3 whitespace-nowrap text-xl font-bold sm:text-2xl">{value}</p>
       {hint && <div className="mt-1 text-xs text-muted-foreground">{hint}</div>}
     </div>
   );

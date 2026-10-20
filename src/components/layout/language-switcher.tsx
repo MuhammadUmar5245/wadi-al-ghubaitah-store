@@ -19,17 +19,16 @@ export function LanguageSwitcher({ className }: { className?: string }) {
   return (
     <button
       type="button"
-      lang={next}
       disabled={pending}
       onClick={() => {
         const qs = searchParams.toString();
         startTransition(() => router.replace(`${pathname}${qs ? `?${qs}` : ""}`, { locale: next }));
       }}
       className={cn("inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium hover:bg-white/10 disabled:opacity-60", className)}
-      aria-label={t("switchLanguage")}
     >
       <Languages className="h-3.5 w-3.5" aria-hidden />
-      {next === "ar" ? "العربية" : "English"}
+      <span lang={next}>{next === "ar" ? "العربية" : "English"}</span>
+      <span className="sr-only"> — {t("switchLanguage")}</span>
     </button>
   );
 }

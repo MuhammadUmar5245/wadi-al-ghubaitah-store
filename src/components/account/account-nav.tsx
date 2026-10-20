@@ -19,7 +19,7 @@ export function AccountNav({ unread }: { unread: number }) {
   ];
 
   return (
-    <nav aria-label={t("navLabel")} className="lg:sticky lg:top-32">
+    <nav aria-label={t("navLabel")} className="min-w-0 lg:sticky lg:top-32">
       <ul className="scrollbar-none -mx-4 flex gap-1 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-col lg:overflow-visible lg:rounded-2xl lg:border lg:bg-card lg:p-2">
         {items.map(({ href, label, icon: Icon, exact, badge }) => {
           const active = exact ? pathname === href : pathname.startsWith(href);

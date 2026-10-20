@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { CheckCircle2 } from "lucide-react";
+import { ScopedMessages } from "@/components/scoped-messages";
 
 export async function AuthShell({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode }) {
   const t = await getTranslations("auth");
@@ -12,7 +13,7 @@ export async function AuthShell({ title, subtitle, children }: { title: string; 
           <path d="M0 80c60-40 120-50 180-20s110 25 160-10c25-17 45-20 60-15v85H0z" className="fill-accent" opacity=".5" />
           <path d="M0 100c70-25 140-30 200-10s120 15 200-15v45H0z" fill="#fff" opacity=".12" />
         </svg>
-        <p className="text-sm font-semibold uppercase tracking-widest text-accent">{t("brandTag")}</p>
+        <p className="text-sm font-semibold uppercase tracking-widest text-sand">{t("brandTag")}</p>
         <h2 className="mt-3 text-3xl font-bold leading-tight">{t("brandTitle")}</h2>
         <ul className="relative mt-8 space-y-3 text-sm">
           {perks.map((p) => (
@@ -26,7 +27,9 @@ export async function AuthShell({ title, subtitle, children }: { title: string; 
       <section className="rounded-3xl border bg-card p-6 shadow-sm sm:p-10">
         <h1 className="text-2xl font-bold sm:text-3xl">{title}</h1>
         {subtitle && <p className="mt-2 text-sm text-muted-foreground">{subtitle}</p>}
-        <div className="mt-8">{children}</div>
+        <div className="mt-8">
+          <ScopedMessages namespaces={["auth"]}>{children}</ScopedMessages>
+        </div>
       </section>
     </div>
   );

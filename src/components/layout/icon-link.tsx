@@ -32,6 +32,7 @@ export function IconLink({
   return (
     <Link
       href={href}
+      prefetch={false}
       className={cn("relative inline-flex h-10 w-10 items-center justify-center rounded-xl hover:bg-muted", className)}
       aria-label={count ? `${label} (${count})` : label}
     >

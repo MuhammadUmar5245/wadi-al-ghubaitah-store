@@ -78,9 +78,9 @@ export function ProductForm({ values, categories }: { values: ProductFormValues;
       {values.id && <input type="hidden" name="id" value={values.id} />}
       <input type="hidden" name="specs" value={JSON.stringify(specs)} />
 
-      <div className="space-y-6 xl:col-span-2">
+      <div className="min-w-0 space-y-6 xl:col-span-2">
         {state.message && !state.ok && <FormAlert>{tAll(state.message)}</FormAlert>}
-        <fieldset className="space-y-4 rounded-2xl border bg-card p-5">
+        <fieldset className="min-w-0 space-y-4 rounded-2xl border bg-card p-5">
           <legend className="px-1 font-semibold">{t("details")}</legend>
           <div className="grid gap-4 md:grid-cols-2">
             <Field
@@ -114,7 +114,7 @@ export function ProductForm({ values, categories }: { values: ProductFormValues;
           </div>
         </fieldset>
 
-        <fieldset className="space-y-3 rounded-2xl border bg-card p-5">
+        <fieldset className="min-w-0 space-y-3 rounded-2xl border bg-card p-5">
           <legend className="px-1 font-semibold">{t("specs")}</legend>
           <div className="hidden grid-cols-[1fr_1fr_1fr_1fr_auto] gap-2 text-xs font-medium text-muted-foreground md:grid">
             <span>{t("specKeyEn")}</span>
@@ -132,7 +132,7 @@ export function ProductForm({ values, categories }: { values: ProductFormValues;
                   onChange={(e) => setSpec(i, k, e.target.value)}
                   dir={k.endsWith("Ar") ? "rtl" : "ltr"}
                   aria-label={`${t(k === "keyEn" ? "specKeyEn" : k === "keyAr" ? "specKeyAr" : k === "valueEn" ? "specValueEn" : "specValueAr")} ${i + 1}`}
-                  className="h-9 rounded-lg border border-input bg-background px-2.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="h-9 w-full min-w-0 rounded-lg border border-input bg-background px-2.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 />
               ))}
               <Button type="button" size="icon" variant="ghost" className="h-9 w-9 text-destructive" onClick={() => setSpecs((x) => x.filter((_, j) => j !== i))} aria-label={t("removeSpec")}>
@@ -146,7 +146,7 @@ export function ProductForm({ values, categories }: { values: ProductFormValues;
           </Button>
         </fieldset>
 
-        <fieldset className="space-y-3 rounded-2xl border bg-card p-5">
+        <fieldset className="min-w-0 space-y-3 rounded-2xl border bg-card p-5">
           <legend className="px-1 font-semibold">{t("images")}</legend>
           <div className="space-y-1.5">
             <Label htmlFor="images">{t("imageUrls")}</Label>
@@ -198,8 +198,8 @@ export function ProductForm({ values, categories }: { values: ProductFormValues;
         </fieldset>
       </div>
 
-      <div className="space-y-6">
-        <fieldset className="space-y-4 rounded-2xl border bg-card p-5">
+      <div className="min-w-0 space-y-6">
+        <fieldset className="min-w-0 space-y-4 rounded-2xl border bg-card p-5">
           <legend className="px-1 font-semibold">{t("pricing")}</legend>
           <Field label={t("priceOmr")} name="price" defaultValue={values.price} inputMode="decimal" dir="ltr" placeholder="12.500" required error={err(state.errors?.price)} />
           <Field
@@ -213,7 +213,7 @@ export function ProductForm({ values, categories }: { values: ProductFormValues;
             error={err(state.errors?.compareAtPrice)}
           />
         </fieldset>
-        <fieldset className="space-y-4 rounded-2xl border bg-card p-5">
+        <fieldset className="min-w-0 space-y-4 rounded-2xl border bg-card p-5">
           <legend className="px-1 font-semibold">{t("organisation")}</legend>
           <div className="space-y-1.5">
             <Label htmlFor="categoryId">{t("category")}</Label>

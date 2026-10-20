@@ -30,7 +30,7 @@ export default async function CategoryPage({ params: { locale, slug }, searchPar
       <header className="relative mb-8 mt-4 overflow-hidden rounded-3xl bg-primary text-primary-foreground">
         <Image src={`/images/categories/${slug}.svg`} alt="" fill unoptimized priority className="object-cover opacity-90" />
         <div className="relative bg-gradient-to-r rtl:bg-gradient-to-l from-black/45 via-black/20 to-transparent p-8 sm:p-12">
-          <p className="text-sm font-semibold uppercase tracking-wider text-accent">{t("category")}</p>
+          <p className="text-sm font-semibold uppercase tracking-wider text-sand">{t("category")}</p>
           <h1 className="mt-2 text-3xl font-bold sm:text-4xl">{name}</h1>
           <p className="mt-3 max-w-xl text-white/90">{loc(locale, category.descriptionEn, category.descriptionAr)}</p>
         </div>

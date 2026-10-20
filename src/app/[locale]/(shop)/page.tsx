@@ -39,13 +39,15 @@ export default async function HomePage({ params: { locale } }: { params: { local
   const t = await getTranslations("home");
   const [categories, featured, arrivals, best, reviews, stats] = await Promise.all([
     getCategories(locale),
-    getFeatured(locale, 8),
+    getFeatured(locale, 7),
     getNewArrivals(locale, 4),
     getBestSellers(locale, 4),
     getHomeReviews(locale, 3),
     getStoreStats(),
   ]);
+  // The hero shows the first three featured products; the Featured section shows the next four.
   const heroImages = featured.slice(0, 3);
+  const featuredGrid = featured.length > 4 ? featured.slice(3) : featured;
 
   return (
     <>
@@ -92,14 +94,14 @@ export default async function HomePage({ params: { locale } }: { params: { local
               </div>
             </dl>
           </div>
-          <div className="relative mx-auto grid w-full max-w-lg grid-cols-2 gap-4">
+          <div className="relative mx-auto hidden w-full max-w-lg grid-cols-2 gap-4 md:grid">
             {heroImages.map((p, i) => (
               <Link
                 key={p.id}
                 href={`/product/${p.slug}`}
                 className={`relative overflow-hidden rounded-3xl shadow-lg ring-1 ring-black/5 ${i === 0 ? "row-span-2 aspect-[3/4] h-full" : "aspect-square"}`}
               >
-                <Image src={p.image} alt={p.name} fill unoptimized priority sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-500 hover:scale-105" />
+                <Image src={p.image} alt={p.name} fill unoptimized sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-500 hover:scale-105" />
               </Link>
             ))}
             <div className="absolute -bottom-4 start-4 flex items-center gap-3 rounded-2xl border bg-card p-3 pe-5 shadow-lg">
@@ -160,7 +162,7 @@ export default async function HomePage({ params: { locale } }: { params: { local
       {/* 4 — Featured */}
       <section className="container pb-14">
         <SectionHeading title={t("featuredTitle")} subtitle={t("featuredSubtitle")} href="/shop" linkLabel={t("viewAll")} />
-        <Products items={featured} />
+        <Products items={featuredGrid} />
       </section>
 
       {/* 5 — Promo banner */}
@@ -285,14 +287,14 @@ export default async function HomePage({ params: { locale } }: { params: { local
         <div className="grid gap-8 rounded-3xl bg-primary p-8 text-primary-foreground sm:p-12 lg:grid-cols-2 lg:items-center">
           <div>
             <h2 className="text-2xl font-bold sm:text-3xl">{t("newsletterTitle")}</h2>
-            <p className="mt-2 text-primary-foreground/85">{t("newsletterBody")}</p>
+            <p className="mt-2 text-primary-foreground/95">{t("newsletterBody")}</p>
             <div className="mt-6">
               <NewsletterForm />
             </div>
           </div>
           <div className="rounded-2xl bg-white/10 p-6">
             <h3 className="font-semibold">{t("ctaTitle")}</h3>
-            <p className="mt-1.5 text-sm text-primary-foreground/85">{t("ctaBody")}</p>
+            <p className="mt-1.5 text-sm text-primary-foreground/95">{t("ctaBody")}</p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Button asChild variant="accent">
                 <Link href="/contact">{t("ctaContact")}</Link>

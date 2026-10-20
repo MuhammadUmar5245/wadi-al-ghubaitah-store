@@ -138,7 +138,7 @@ export default async function ReportPage({ params: { locale, report: key }, sear
         </div>
       </form>
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 2xl:grid-cols-6">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
         {report.summary.map((s) => (
           <KpiCard key={s.label} label={s.label} value={summaryValue(s)} hint={s.hint} icon={BarChart3} />
         ))}

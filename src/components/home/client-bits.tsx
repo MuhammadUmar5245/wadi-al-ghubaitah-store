@@ -57,14 +57,14 @@ export function NewsletterForm() {
           placeholder="name@example.com"
           aria-invalid={!!state.errors?.email}
           aria-describedby={state.errors?.email ? "newsletter-error" : undefined}
-          className="h-12 flex-1 rounded-xl border border-white/25 bg-white/10 px-4 text-sm text-white placeholder:text-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="h-12 flex-1 rounded-xl border border-primary-foreground/30 bg-primary-foreground/10 px-4 text-sm text-primary-foreground placeholder:text-primary-foreground/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         />
         <SubmitButton variant="accent" size="lg">
           {t("subscribe")}
         </SubmitButton>
       </div>
       {state.errors?.email && (
-        <p id="newsletter-error" role="alert" className="text-sm font-medium text-accent">
+        <p id="newsletter-error" role="alert" className="text-sm font-medium text-sand">
           {err(state.errors.email)}
         </p>
       )}

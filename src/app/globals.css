@@ -23,9 +23,9 @@
     --ring: 176 73% 30%;
     --destructive: 0 74% 42%;
     --destructive-foreground: 0 0% 100%;
-    --success: 142 72% 29%;
+    --success: 142 72% 24%;
     --success-foreground: 0 0% 100%;
-    --warning: 26 90% 37%;
+    --warning: 26 90% 30%;
     --warning-foreground: 0 0% 100%;
     --info: 224 76% 48%;
     --info-foreground: 0 0% 100%;
@@ -53,7 +53,7 @@
     --border: 176 18% 18%;
     --input: 176 18% 24%;
     --ring: 173 61% 50%;
-    --destructive: 0 72% 55%;
+    --destructive: 0 85% 70%;
     --destructive-foreground: 0 0% 100%;
     --success: 142 60% 45%;
     --success-foreground: 174 31% 6%;
