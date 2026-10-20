@@ -3,7 +3,7 @@
  * translation keys under the "validation" namespace so they render bilingually.
  */
 import { z } from "zod";
-import { OMAN_PHONE_REGEX } from "./constants";
+import { OMAN_PHONE_REGEX, isValidWilayat } from "./constants";
 
 /** Accepts "9123 4567", "+968 9123-4567", "96891234567" and normalises to "+96891234567". */
 export function normaliseOmanPhone(raw: string): string {
@@ -89,3 +89,55 @@ export type ActionState = {
   /** extra data, e.g. a demo reset link */
   data?: Record<string, string>;
 };
+
+const GOV_CODES = ["muscat", "dhofar", "musandam", "buraimi", "dakhiliyah", "batinah-north", "batinah-south", "sharqiyah-north", "sharqiyah-south", "dhahirah", "wusta"] as const;
+
+const optionalText = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max, "tooLong")
+    .optional()
+    .transform((v) => (v ? v : undefined));
+
+export const addressSchema = z
+  .object({
+    label: z.string().trim().max(30, "tooLong").optional().transform((v) => v || "Home"),
+    fullName: nameSchema,
+    phone: phoneSchema,
+    governorate: z.enum(GOV_CODES, { errorMap: () => ({ message: "governorateRequired" }) }),
+    wilayat: z.string().trim().min(1, "wilayatRequired"),
+    area: z.string().trim().min(2, "required").max(80, "tooLong"),
+    street: z.string().trim().min(1, "required").max(120, "tooLong"),
+    building: z.string().trim().min(1, "required").max(80, "tooLong"),
+    way: optionalText(20),
+    notes: optionalText(300),
+  })
+  .refine((a) => isValidWilayat(a.governorate, a.wilayat), { path: ["wilayat"], message: "wilayatRequired" });
+
+export const checkoutSchema = z.object({
+  addressId: optionalText(40),
+  deliveryMethod: z.enum(["STANDARD", "EXPRESS"], { errorMap: () => ({ message: "required" }) }),
+  paymentMethod: z.enum(["CARD", "COD"], { errorMap: () => ({ message: "paymentRequired" }) }),
+  couponCode: optionalText(30),
+  saveAddress: z.literal("on").optional(),
+});
+
+export const cardSchema = z.object({
+  orderNumber: z.string().regex(/^WG-\d{5}$/, "invalid"),
+  cardNumber: z
+    .string()
+    .transform((v) => v.replace(/[\s-]/g, ""))
+    .refine((v) => /^\d{16}$/.test(v), "cardNumberInvalid"),
+  cardHolder: z.string().trim().min(2, "cardHolderRequired").max(60, "tooLong"),
+  expiry: z
+    .string()
+    .trim()
+    .regex(/^(0[1-9]|1[0-2])\s*\/\s*(\d{2})$/, "expiryInvalid")
+    .refine((v) => {
+      const [mm, yy] = v.split("/").map((x) => Number(x.trim()));
+      const end = new Date(2000 + yy, mm, 1); // first day of the month after expiry
+      return end > new Date();
+    }, "cardExpired"),
+  cvc: z.string().trim().regex(/^\d{3,4}$/, "cvcInvalid"),
+});

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Bell, Heart, ShoppingBag } from "lucide-react";
+import { Bell, Heart } from "lucide-react";
+import { CartButton } from "@/components/cart/cart-drawer";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "./logo";
 import { HeaderSearch } from "./header-search";
@@ -47,9 +48,7 @@ export async function SiteHeader() {
             <Bell className="h-5 w-5" aria-hidden />
           </IconLink>
           <AccountMenu user={user ? { name: user.name, email: user.email, role: user.role } : null} />
-          <IconLink href="/cart" label={t("cart")}>
-            <ShoppingBag className="h-5 w-5" aria-hidden />
-          </IconLink>
+          <CartButton />
         </div>
       </div>
       <div className="container pb-3 md:hidden">

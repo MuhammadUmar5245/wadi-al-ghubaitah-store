@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
 import { auth } from "@/auth";
@@ -12,7 +13,7 @@ export type CurrentUser = { id: string; name: string; email: string; phone: stri
  * Resolves the signed-in user from the session AND the database, so a role
  * change or deactivation takes effect immediately, even with an older JWT.
  */
-export async function getCurrentUser(): Promise<CurrentUser | null> {
+export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   const session = await auth();
   const id = session?.user?.id;
   if (!id) return null;
@@ -22,7 +23,7 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
   });
   if (!user || !user.isActive || !isRole(user.role)) return null;
   return { id: user.id, name: user.name, email: user.email, phone: user.phone, role: user.role };
-}
+});
 
 export class AuthorizationError extends Error {
   constructor(public reason: "unauthenticated" | "forbidden") {
