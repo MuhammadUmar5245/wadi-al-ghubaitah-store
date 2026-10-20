@@ -10,11 +10,25 @@ import { MobileNav, type NavItem } from "./mobile-nav";
 import { AccountMenu } from "./account-menu";
 import { getCurrentUser } from "@/lib/auth-guard";
 import { getCategories } from "@/server/catalog";
+import { NotificationBell } from "@/components/account/notification-bell";
+import { db } from "@/lib/db";
 
 export async function SiteHeader() {
   const t = await getTranslations("header");
   const locale = await getLocale();
   const user = await getCurrentUser();
+  const [unread, latest, wishCount] = user
+    ? await Promise.all([
+        db.notification.count({ where: { userId: user.id, readAt: null } }),
+        db.notification.findMany({
+          where: { userId: user.id },
+          orderBy: { createdAt: "desc" },
+          take: 6,
+          select: { id: true, titleEn: true, titleAr: true, bodyEn: true, bodyAr: true, link: true, readAt: true, createdAt: true },
+        }),
+        db.wishlistItem.count({ where: { userId: user.id } }),
+      ])
+    : [0, [], 0];
 
   const nav: NavItem[] = [
     { href: "/", label: t("home") },
@@ -41,12 +55,16 @@ export async function SiteHeader() {
           <HeaderSearch className="mx-auto hidden max-w-xl flex-1 md:block" />
         </Suspense>
         <div className="ms-auto flex items-center gap-0.5 md:ms-0">
-          <IconLink href="/account/wishlist" label={t("wishlist")}>
+          <IconLink href="/account/wishlist" label={t("wishlist")} count={wishCount}>
             <Heart className="h-5 w-5" aria-hidden />
           </IconLink>
-          <IconLink href="/account/notifications" label={t("notifications")}>
-            <Bell className="h-5 w-5" aria-hidden />
-          </IconLink>
+          {user ? (
+            <NotificationBell unread={unread} items={latest} />
+          ) : (
+            <IconLink href="/account/notifications" label={t("notifications")}>
+              <Bell className="h-5 w-5" aria-hidden />
+            </IconLink>
+          )}
           <AccountMenu user={user ? { name: user.name, email: user.email, role: user.role } : null} />
           <CartButton />
         </div>

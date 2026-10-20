@@ -52,7 +52,7 @@ export function ProductCard({
         ) : (
           <p className="text-xs text-muted-foreground">{t("noReviewsYet")}</p>
         )}
-        <div className="mt-auto flex items-end justify-between gap-2 pt-1">
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-1">
           <Price amount={product.price} compareAt={product.compareAtPrice} />
           {actions && <div className="relative z-10 shrink-0">{actions}</div>}
         </div>

@@ -211,7 +211,9 @@
     "cardHolderRequired": "Enter the name as it appears on the card.",
     "expiryInvalid": "Enter the expiry date as MM/YY.",
     "cardExpired": "This card has expired.",
-    "cvcInvalid": "Enter the 3- or 4-digit security code."
+    "cvcInvalid": "Enter the 3- or 4-digit security code.",
+    "ratingRequired": "Please choose a star rating.",
+    "reviewMin": "Please write at least 10 characters."
   },
   "errors": {
     "forbiddenTitle": "Access denied",
@@ -224,7 +226,32 @@
     "dashboard": "My account",
     "profile": "Profile & security",
     "changePassword": "Change password",
-    "changePasswordHint": "For your security, enter your current password before choosing a new one."
+    "changePasswordHint": "For your security, enter your current password before choosing a new one.",
+    "navLabel": "Account menu",
+    "orders": "My orders",
+    "wishlist": "Wishlist",
+    "addresses": "Addresses",
+    "notifications": "Notifications",
+    "logout": "Sign out",
+    "statOrders": "Total orders",
+    "statActive": "In progress",
+    "statWishlist": "Saved items",
+    "statUnread": "Unread notifications",
+    "welcomeTitle": "Welcome to Wadi Al Ghubaitah!",
+    "welcomeBody": "Your account is ready. Use code WELCOME10 for 10% off your first order.",
+    "recentOrders": "Recent orders",
+    "viewAllOrders": "View all orders",
+    "noOrdersTitle": "No orders yet",
+    "noOrdersBody": "When you place an order, you'll be able to track it here.",
+    "startShopping": "Start shopping",
+    "defaultAddress": "Default delivery address",
+    "manage": "Manage",
+    "noAddress": "You haven't saved an address yet. You can add one at checkout.",
+    "personalDetails": "Personal details",
+    "personalDetailsHint": "Keep your name and mobile number up to date so our drivers can reach you.",
+    "emailLocked": "Your email address is your sign-in and can't be changed here. Contact us if you need to update it.",
+    "saveProfile": "Save changes",
+    "profileSaved": "Your details have been saved."
   },
   "admin": {
     "dashboard": "Dashboard",
@@ -263,7 +290,9 @@
     "verifiedPurchase": "Verified purchase",
     "reviewPolicy": "Only customers who have received this product can leave a review.",
     "related": "You may also like",
-    "viewCategory": "View category"
+    "viewCategory": "View category",
+    "alreadyReviewed": "Thank you — you've already reviewed this product.",
+    "reviewLogin": "Bought this product? Sign in to leave a review once it has been delivered."
   },
   "catalog": {
     "shopTitle": "Shop",
@@ -441,5 +470,121 @@
     "items": "Items",
     "track": "Track this order",
     "continue": "Continue shopping"
+  },
+  "orderStatus": {
+    "PLACED": "Placed",
+    "CONFIRMED": "Confirmed",
+    "PROCESSING": "Processing",
+    "SHIPPED": "Shipped",
+    "OUT_FOR_DELIVERY": "Out for delivery",
+    "DELIVERED": "Delivered",
+    "CANCELLED": "Cancelled",
+    "timeline": "Order progress",
+    "done": "completed",
+    "pending": "not yet reached"
+  },
+  "paymentStatus": {
+    "PENDING": "Payment pending",
+    "PAID": "Paid",
+    "SUCCEEDED": "Successful",
+    "FAILED": "Payment failed",
+    "REFUNDED": "Refunded",
+    "VOID": "Void"
+  },
+  "orders": {
+    "filterLabel": "Filter orders",
+    "filter": {
+      "all": "All",
+      "active": "In progress",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "itemCount": "{count, plural, one {# item} other {# items}}",
+    "emptyTitle": "No orders here",
+    "emptyBody": "There are no orders matching this filter.",
+    "orderTitle": "Order {number}",
+    "orderLabel": "Order",
+    "backToOrders": "Back to my orders",
+    "placedOn": "Placed on {date}",
+    "payNow": "Pay now",
+    "tracking": "Order tracking",
+    "items": "Items",
+    "writeReview": "Write a review",
+    "reviewed": "You reviewed this product",
+    "deliveryAddress": "Delivery address",
+    "way": "Way",
+    "standard": "Standard delivery",
+    "express": "Express delivery",
+    "payment": "Payment",
+    "card": "Card payment",
+    "cod": "Cash on delivery",
+    "cancelOrder": "Cancel order",
+    "cancelTitle": "Cancel order {number}?",
+    "cancelBody": "The items will be released back to stock and you'll receive a confirmation notification.",
+    "cancelRefund": "Your card payment will be refunded in full.",
+    "keepOrder": "Keep my order",
+    "confirmCancel": "Yes, cancel order",
+    "cancelling": "Cancelling…",
+    "cancelled": "Your order has been cancelled.",
+    "errors": {
+      "notFound": "We couldn't find that order.",
+      "notCancellable": "This order is already being prepared and can no longer be cancelled online. Please contact us."
+    }
+  },
+  "wishlist": {
+    "count": "{count, plural, =0 {No saved items} one {# saved item} other {# saved items}}",
+    "emptyTitle": "Your wishlist is empty",
+    "emptyBody": "Tap the heart on any product to save it for later.",
+    "addNamed": "Save {name} to wishlist",
+    "removeNamed": "Remove {name} from wishlist",
+    "added": "Saved to your wishlist",
+    "removed": "Removed from your wishlist",
+    "error": "Sorry, we couldn't update your wishlist. Please try again."
+  },
+  "addresses": {
+    "add": "Add address",
+    "edit": "Edit",
+    "delete": "Delete",
+    "default": "Default",
+    "setDefault": "Make default",
+    "makeDefault": "Use as my default address",
+    "save": "Save address",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "confirmDelete": "Delete this address?",
+    "emptyTitle": "No saved addresses",
+    "emptyBody": "Save your home or office address for faster checkout.",
+    "saved": "Address saved.",
+    "deleted": "Address deleted.",
+    "notFound": "That address no longer exists."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "bell": "Notifications",
+    "bellUnread": "Notifications ({count} unread)",
+    "markAllRead": "Mark all as read",
+    "markRead": "Mark as read",
+    "unread": "Unread",
+    "unreadCount": "{count, plural, =0 {You're all caught up} one {# unread notification} other {# unread notifications}}",
+    "empty": "No notifications yet",
+    "emptyBody": "Order updates and account messages will appear here.",
+    "viewAll": "View all notifications",
+    "open": "View details"
+  },
+  "reviews": {
+    "writeTitle": "Write a review",
+    "yourRating": "Your rating",
+    "starsLabel": "{count, plural, one {# star} other {# stars}}",
+    "title": "Headline (optional)",
+    "titlePlaceholder": "Sum up your experience",
+    "comment": "Your review",
+    "commentPlaceholder": "What did you like or dislike? How are you using it?",
+    "submit": "Submit review",
+    "submitting": "Submitting…",
+    "thanks": "Thank you! Your review has been published.",
+    "errors": {
+      "already": "You've already reviewed this product.",
+      "notDelivered": "You can review this product once an order containing it has been delivered."
+    }
   }
 }

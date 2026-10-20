@@ -13,6 +13,10 @@ import { StockBadge } from "@/components/product/stock-badge";
 import { ReviewList, ReviewSummary } from "@/components/product/reviews";
 import { ProductCard, ProductGrid } from "@/components/product/product-card";
 import { ProductCardActions } from "@/components/product/product-card-actions";
+import { WishlistButton } from "@/components/account/wishlist-button";
+import { ReviewForm } from "@/components/product/review-form";
+import { getCurrentUser } from "@/lib/auth-guard";
+import { reviewEligibility } from "@/server/order-ops";
 import { getProductBySlug, getProductReviews, getRelated, getReviewSummary } from "@/server/catalog";
 import { loc, parseSpecs } from "@/lib/i18n-utils";
 import { baisaToOmrString } from "@/lib/money";
@@ -43,6 +47,8 @@ export default async function ProductPage({ params: { locale, slug } }: Props) {
     getRelated(product.id, product.categoryId, locale),
   ]);
 
+  const user = await getCurrentUser();
+  const eligibility = user ? await reviewEligibility(user.id, product.id) : null;
   const name = loc(locale, product.nameEn, product.nameAr);
   const categoryName = loc(locale, product.category.nameEn, product.category.nameAr);
   const specs = parseSpecs(product.specs);
@@ -111,7 +117,7 @@ export default async function ProductPage({ params: { locale, slug } }: Props) {
               <StockBadge stock={product.stock} threshold={product.lowStockThreshold} />
             </div>
             <div className="mt-5">
-              <BuyBox product={{ id: product.id, name, stock: product.stock }} />
+              <BuyBox product={{ id: product.id, name, stock: product.stock }} extra={<WishlistButton productId={product.id} name={name} size="lg" />} />
             </div>
           </div>
 
@@ -169,7 +175,13 @@ export default async function ProductPage({ params: { locale, slug } }: Props) {
         <div className="grid gap-6 lg:grid-cols-[340px_1fr]">
           <div className="space-y-4">
             <ReviewSummary summary={summary} />
-            <p className="text-xs text-muted-foreground">{t("reviewPolicy")}</p>
+            {eligibility?.eligible ? (
+              <ReviewForm productId={product.id} />
+            ) : (
+              <p className="rounded-xl bg-muted/60 p-3 text-xs text-muted-foreground">
+                {eligibility?.reason === "already" ? t("alreadyReviewed") : user ? t("reviewPolicy") : t("reviewLogin")}
+              </p>
+            )}
           </div>
           <ReviewList reviews={reviews} />
         </div>

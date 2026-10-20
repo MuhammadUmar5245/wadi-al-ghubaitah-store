@@ -107,7 +107,7 @@ async function main() {
             governorate: c.gov,
             wilayat: c.wilayat,
             area: c.area,
-            street: `Way ${int(1000, 4999)}`,
+            street: `Street ${int(10, 99)}`,
             building: `Villa ${int(1, 250)}`,
             way: String(int(100, 999)),
             isDefault: true,
@@ -262,6 +262,9 @@ async function main() {
       }
       if (forceFailed) {
         paymentStatus = "FAILED";
+      } else if (status === "PLACED") {
+        // A successful card payment confirms the order, so PLACED card orders are still awaiting payment.
+        paymentStatus = "PENDING";
       } else {
         payments.push({ method: "CARD", status: "SUCCEEDED", amount: totals.total, ...card, createdAt: new Date(createdAt.getTime() + 5 * 60_000) });
         paymentStatus = "PAID";
