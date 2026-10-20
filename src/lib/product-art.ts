@@ -2,14 +2,19 @@
  * Generates local SVG product illustrations from lucide icons, so the demo has
  * consistent imagery without depending on any external image host.
  */
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import * as icons from "lucide-react";
+import { icons } from "lucide";
+
+type Node = [string, Record<string, string | number>, Node[]?];
+const esc = (v: string | number) => String(v).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const render = ([tag, attrs, children]: Node): string =>
+  `<${tag}${Object.entries(attrs).map(([k, v]) => ` ${k}="${esc(v)}"`).join("")}>${(children ?? []).map(render).join("")}</${tag}>`;
+
+export const ICON_NAMES = Object.keys(icons);
+export const hasIcon = (name: string) => Object.prototype.hasOwnProperty.call(icons, name);
 
 function iconInner(name: string): string {
-  const Icon = (icons as unknown as Record<string, icons.LucideIcon>)[name] ?? icons.Package;
-  const svg = renderToStaticMarkup(createElement(Icon, { size: 24 }));
-  return svg.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
+  const svg = ((icons as unknown as Record<string, Node>)[name] ?? (icons as unknown as Record<string, Node>).Package) as Node;
+  return (svg[2] ?? []).map(render).join("");
 }
 
 /** variant 0: hero colour, 1: light studio, 2: dark detail shot */

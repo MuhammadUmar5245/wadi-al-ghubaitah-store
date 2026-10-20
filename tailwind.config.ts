@@ -25,10 +25,6 @@ const config: Config = {
         success: { DEFAULT: token("success"), foreground: token("success-foreground") },
         warning: { DEFAULT: token("warning"), foreground: token("warning-foreground") },
         info: { DEFAULT: token("info"), foreground: token("info-foreground") },
-        chart: {
-          1: token("chart-1"), 2: token("chart-2"), 3: token("chart-3"),
-          4: token("chart-4"), 5: token("chart-5"), 6: token("chart-6"),
-        },
       },
       borderRadius: { lg: "var(--radius)", md: "calc(var(--radius) - 2px)", sm: "calc(var(--radius) - 4px)" },
       fontFamily: {

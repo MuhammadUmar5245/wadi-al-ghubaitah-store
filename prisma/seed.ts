@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { categories, customers, products, reviewTexts } from "./seed-data";
-import { categorySvg, productSvg } from "./product-art";
+import { categorySvg, productSvg } from "../src/lib/product-art";
 import { computeTotals, evaluateCoupon, subtotalOf } from "../src/lib/pricing";
 import { ORDER_FLOW, type OrderStatus } from "../src/lib/constants";
 

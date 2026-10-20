@@ -41,7 +41,7 @@ export async function SiteHeader() {
   const categories: NavItem[] = (await getCategories(locale)).map((c) => ({ href: `/category/${c.slug}`, label: c.name }));
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-card/90 backdrop-blur supports-[backdrop-filter]:bg-card/75">
+    <header className="no-print sticky top-0 z-40 border-b bg-card/90 backdrop-blur supports-[backdrop-filter]:bg-card/75">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-2 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground">
         {t("skipToContent")}
       </a>

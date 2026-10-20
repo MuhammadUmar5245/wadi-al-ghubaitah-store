@@ -23,7 +23,7 @@ export async function SiteFooter() {
   ];
 
   return (
-    <footer className="mt-16 border-t bg-card">
+    <footer className="no-print mt-16 border-t bg-card">
       <div className="container grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-4">
           <Logo locale={locale} />
