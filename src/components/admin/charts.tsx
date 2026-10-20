@@ -75,7 +75,7 @@ export function SalesTrendChart({ data, height = 280 }: { data: { day: string; r
               ) : null
             }
           />
-          <Area type="monotone" dataKey="revenue" stroke="var(--viz-1)" strokeWidth={2} fill="url(#salesFill)" activeDot={{ r: 5, strokeWidth: 2, stroke: "hsl(var(--card))" }} />
+          <Area type="monotone" isAnimationActive={false} dataKey="revenue" stroke="var(--viz-1)" strokeWidth={2} fill="url(#salesFill)" activeDot={{ r: 5, strokeWidth: 2, stroke: "hsl(var(--card))" }} />
         </AreaChart>
       </ResponsiveContainer>
     </div>
@@ -161,7 +161,7 @@ export function RankedBarChart({
               active && payload?.length ? <TipBox title={String(payload[0].payload.name)} rows={[{ label: money ? t("revenue") : t("quantity"), value: fmt(Number(payload[0].value)), color: "var(--viz-1)" }]} /> : null
             }
           />
-          <Bar dataKey="value" fill="var(--viz-1)" radius={rtl ? [4, 0, 0, 4] : [0, 4, 4, 0]} maxBarSize={22} />
+          <Bar dataKey="value" isAnimationActive={false} fill="var(--viz-1)" radius={rtl ? [4, 0, 0, 4] : [0, 4, 4, 0]} maxBarSize={22} />
         </BarChart>
       </ResponsiveContainer>
     </div>
@@ -216,7 +216,7 @@ export function ColumnChart({
               }
             />
             {series.map((s, i) => (
-              <Bar key={s.key} dataKey={s.key} stackId={stacked ? "a" : undefined} fill={VIZ[i % VIZ.length]} stroke="hsl(var(--card))" strokeWidth={stacked ? 1 : 0} radius={stacked && i < series.length - 1 ? 0 : [4, 4, 0, 0]} maxBarSize={36} />
+              <Bar key={s.key} isAnimationActive={false} dataKey={s.key} stackId={stacked ? "a" : undefined} fill={VIZ[i % VIZ.length]} stroke="hsl(var(--card))" strokeWidth={stacked ? 1 : 0} radius={stacked && i < series.length - 1 ? 0 : [4, 4, 0, 0]} maxBarSize={36} />
             ))}
           </BarChart>
         </ResponsiveContainer>

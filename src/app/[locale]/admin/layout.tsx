@@ -24,7 +24,7 @@ export default async function AdminLayout({ children, params: { locale } }: { ch
         {t("skip")}
       </a>
       <AdminSidebar role={user.role} newMessages={newMessages} />
-      <div className="lg:ps-64">
+      <div className="lg:ps-64 print:ps-0">
         <header className="no-print sticky top-0 z-20 flex h-16 items-center gap-2 border-b bg-card/90 px-4 backdrop-blur sm:px-6">
           <AdminMobileNav role={user.role} newMessages={newMessages} />
           <div className="min-w-0 flex-1">
@@ -47,7 +47,7 @@ export default async function AdminLayout({ children, params: { locale } }: { ch
             </button>
           </form>
         </header>
-        <main id="admin-main" className="p-4 sm:p-6 lg:p-8">
+        <main id="admin-main" className="p-4 sm:p-6 lg:p-8 print:p-0">
           {children}
         </main>
       </div>
