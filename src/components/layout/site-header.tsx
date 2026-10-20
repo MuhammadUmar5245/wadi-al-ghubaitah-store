@@ -1,15 +1,18 @@
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Bell, Heart, ShoppingBag, User } from "lucide-react";
+import { Bell, Heart, ShoppingBag } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "./logo";
 import { HeaderSearch } from "./header-search";
 import { IconLink } from "./icon-link";
 import { MobileNav, type NavItem } from "./mobile-nav";
+import { AccountMenu } from "./account-menu";
+import { getCurrentUser } from "@/lib/auth-guard";
 
 export async function SiteHeader() {
   const t = await getTranslations("header");
   const locale = await getLocale();
+  const user = await getCurrentUser();
 
   const nav: NavItem[] = [
     { href: "/", label: t("home") },
@@ -42,9 +45,7 @@ export async function SiteHeader() {
           <IconLink href="/account/notifications" label={t("notifications")}>
             <Bell className="h-5 w-5" aria-hidden />
           </IconLink>
-          <IconLink href="/account" label={t("account")}>
-            <User className="h-5 w-5" aria-hidden />
-          </IconLink>
+          <AccountMenu user={user ? { name: user.name, email: user.email, role: user.role } : null} />
           <IconLink href="/cart" label={t("cart")}>
             <ShoppingBag className="h-5 w-5" aria-hidden />
           </IconLink>

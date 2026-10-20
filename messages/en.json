@@ -7,7 +7,9 @@
   "common": {
     "switchLanguage": "Switch language",
     "toggleTheme": "Toggle dark mode",
-    "close": "Close"
+    "close": "Close",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "topbar": {
     "delivery": "Free standard delivery across Oman on orders over OMR 20.000"
@@ -29,7 +31,15 @@
     "cart": "Shopping cart",
     "menu": "Open menu",
     "mainNav": "Main navigation",
-    "skipToContent": "Skip to main content"
+    "skipToContent": "Skip to main content",
+    "adminPanel": "Admin panel",
+    "dashboard": "Dashboard",
+    "myOrders": "My orders",
+    "addresses": "Saved addresses",
+    "profile": "Profile & security",
+    "logout": "Sign out",
+    "login": "Sign in",
+    "register": "Create account"
   },
   "footer": {
     "about": "Wadi Al Ghubaitah Trade & Cont. is an Omani trading and contracting company supplying quality products and dependable services to homes and businesses.",
@@ -51,5 +61,92 @@
     "heroTitle": "Quality products, delivered across Oman",
     "heroSubtitle": "Everything for your home, workshop and business — from a trading partner you can rely on.",
     "shopNow": "Shop now"
+  },
+  "auth": {
+    "brandTag": "Wadi Al Ghubaitah",
+    "brandTitle": "Quality products, delivered across Oman.",
+    "perk1": "Track every order from placement to your door",
+    "perk2": "Save addresses and your wishlist for faster checkout",
+    "perk3": "Secure payments and cash on delivery",
+    "loginTitle": "Welcome back",
+    "loginSubtitle": "Sign in to track orders, manage your wishlist and check out faster.",
+    "registerTitle": "Create your account",
+    "registerSubtitle": "It only takes a minute — and you'll get 10% off your first order.",
+    "forgotTitle": "Forgotten your password?",
+    "forgotSubtitle": "Enter your email address and we'll send you a link to reset it.",
+    "resetTitle": "Choose a new password",
+    "resetSubtitle": "Your new password must be different from the one you used before.",
+    "email": "Email address",
+    "password": "Password",
+    "fullName": "Full name",
+    "phone": "Mobile number",
+    "phoneHint": "Omani number: +968 followed by 8 digits",
+    "passwordHint": "At least 8 characters, with upper- and lower-case letters, a number and a symbol.",
+    "confirmPassword": "Confirm password",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "signIn": "Sign in",
+    "signingIn": "Signing in…",
+    "createAccount": "Create account",
+    "creating": "Creating your account…",
+    "noAccount": "New to Wadi Al Ghubaitah?",
+    "haveAccount": "Already have an account?",
+    "forgotLink": "Forgotten password?",
+    "sendResetLink": "Send reset link",
+    "sending": "Sending…",
+    "backToLogin": "Back to sign in",
+    "resetPassword": "Reset password",
+    "requestNewLink": "Request a new link",
+    "updatePassword": "Update password",
+    "saving": "Saving…",
+    "acceptTerms": "I agree to the <terms>Terms & Conditions</terms> and <privacy>Privacy Policy</privacy>.",
+    "demoAccounts": "Demo accounts",
+    "demoResetLink": "Demo mode — email is simulated. Your reset link:",
+    "resetSent": "If an account exists for that email, we've sent a password reset link. It expires in 30 minutes.",
+    "resetDone": "Your password has been reset. You can now sign in with your new password.",
+    "passwordChanged": "Your password has been updated.",
+    "errors": {
+      "invalidCredentials": "The email or password you entered is incorrect.",
+      "rateLimited": "Too many failed attempts. For your security, please try again in {minutes} minutes or reset your password.",
+      "disabled": "This account has been disabled. Please contact customer service.",
+      "sessionExpired": "Your session has expired. Please sign in again.",
+      "resetInvalid": "This reset link is invalid or has expired."
+    }
+  },
+  "validation": {
+    "required": "This field is required.",
+    "invalid": "Please check this value.",
+    "tooLong": "This is too long.",
+    "emailInvalid": "Enter a valid email address, e.g. name@example.com.",
+    "emailTaken": "An account with this email already exists. Try signing in instead.",
+    "phoneInvalid": "Enter an Omani number: +968 followed by 8 digits.",
+    "nameMin": "Please enter your full name (at least 2 characters).",
+    "passwordMin": "Password must be at least 8 characters.",
+    "passwordMax": "Password must be 72 characters or fewer.",
+    "passwordCase": "Include both upper- and lower-case letters.",
+    "passwordDigit": "Include at least one number.",
+    "passwordSymbol": "Include at least one symbol, e.g. @ # $ !",
+    "passwordMismatch": "Passwords don't match.",
+    "passwordSame": "Your new password must be different from your current one.",
+    "currentPasswordWrong": "Your current password is incorrect.",
+    "termsRequired": "Please accept the Terms & Conditions to continue.",
+    "tokenInvalid": "This reset link is invalid."
+  },
+  "errors": {
+    "forbiddenTitle": "Access denied",
+    "forbiddenBody": "You don't have permission to view this page. If you think this is a mistake, please contact an administrator.",
+    "goHome": "Back to home",
+    "goAccount": "My account"
+  },
+  "account": {
+    "greeting": "Hello, {name}",
+    "dashboard": "My account",
+    "profile": "Profile & security",
+    "changePassword": "Change password",
+    "changePasswordHint": "For your security, enter your current password before choosing a new one."
+  },
+  "admin": {
+    "dashboard": "Dashboard",
+    "users": "Users & roles"
   }
 }
