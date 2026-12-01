@@ -1,0 +1,19 @@
+# Render Blueprint — one-click deploy of the Wadi Al Ghubaitah store.
+# Render → New → Blueprint → pick this repo → Apply.
+# Free plan: the SQLite file is not persistent, so the demo data is
+# re-seeded on every restart/redeploy (fine for a demo).
+services:
+  - type: web
+    name: wadi-al-ghubaitah
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /en
+    envVars:
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: AUTH_TRUST_HOST
+        value: "true"
+      - key: DEMO_MODE
+        value: "true"
