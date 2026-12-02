@@ -41,6 +41,8 @@ const nextConfig = {
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   experimental: {
     serverComponentsExternalPackages: ["@prisma/client", "bcryptjs"],
+    // Ship the build-time demo database with the serverless functions (Vercel).
+    outputFileTracingIncludes: { "/**": ["./prisma/demo.db"] },
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

@@ -1,0 +1,3 @@
+{
+  "buildCommand": "DATABASE_URL=file:./demo.db npm run vercel-build"
+}

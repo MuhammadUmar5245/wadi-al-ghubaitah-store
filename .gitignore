@@ -16,3 +16,5 @@ playwright-report/
 # Local files not for the repo
 *.docx
 *.zip
+prisma/demo.db
+prisma/demo.db-journal
